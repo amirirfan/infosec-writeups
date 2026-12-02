@@ -1,0 +1,9 @@
+[
+  {
+    "file": "ransomware-article_1.md",
+    "title": "Anatomy of a Ransomware Attack: From Initial Access to Impact",
+    "date": "2026-12-02",
+    "summary": "How a ransomware intrusion unfolds from first access to encryption, how to detect and harden against it, and what a real incident response looked like from the inside.",
+    "tags": ["ransomware", "incident response", "blue team"]
+  }
+]
