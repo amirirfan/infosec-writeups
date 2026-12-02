@@ -34,4 +34,4 @@ You are welcome to read and link to these articles. Please contact the author fo
 
 **Amir Irfan Azri**
 
-[Add: LinkedIn profile link]
+www.linkedin.com/in/amir-irfan-azri
