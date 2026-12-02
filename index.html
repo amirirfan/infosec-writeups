@@ -238,8 +238,8 @@ addEventListener('hashchange',route);route();
     removeEventListener('keydown',end);b.classList.add('out');document.body.style.overflow='';setTimeout(()=>b.remove(),500)};
   b.onclick=end;addEventListener('keydown',end);
   const step=()=>{
-    if(i<L.length){pre.append(el('span','k','[ ok ] '),L[i++]+'\n');tm=setTimeout(step,340)}
-    else if(i++==L.length){const c=el('span','cur','$ ./ir --open case-files');pre.append('\n',c);tm=setTimeout(step,900)}
+    if(i<L.length){pre.append(el('span','k','[ ok ] '),L[i++]+'\n');tm=setTimeout(step,600)}
+    else if(i++==L.length){const c=el('span','cur','$ ./ir --open case-files');pre.append('\n',c);tm=setTimeout(step,1500)}
     else end();
   };
   step();
