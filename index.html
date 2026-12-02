@@ -109,10 +109,18 @@ footer p{margin:0 0 .5rem}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin:.25rem 0}
 @media(max-width:900px){.cols,.wrap,footer .c{display:block}.cols,.wrap{padding-top:2rem}#toc{display:none}.side{margin-top:1.5rem}footer .c>div{margin-bottom:1.4rem}.stages{flex-wrap:wrap}.st{flex:1 1 30%;margin-bottom:.8rem}.dt{grid-template-columns:1fr}.hero{padding-top:3rem}}
+#boot{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:2rem;transition:opacity .45s}
+#boot[hidden]{display:none}
+#boot.out{opacity:0;pointer-events:none}
+#bl{margin:0 auto;width:min(36rem,100%);font:500 .9rem/1.9 var(--mono);color:var(--mute);white-space:pre-wrap}
+#bl .k{color:var(--acc)}
+#bl .cur::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:.3rem;vertical-align:-.15em;background:var(--acc)}
+#boot p{width:min(36rem,100%);margin:1.5rem auto 0;font:.75rem var(--mono);color:var(--mute)}
 </style>
 </head>
 <body>
 <div id="bar"></div>
+<div id="boot" hidden aria-hidden="true"><pre id="bl"></pre><p>Press any key or click to skip</p></div>
 <header><div class="c">
   <a class="brand" href="#/"><span class="mk">iw</span>infosec-writeups</a>
   <nav class="nav"><a href="#/">Case files</a><a href="https://github.com/amirirfan/infosec-writeups" target="_blank" rel="noopener">GitHub</a></nav>
@@ -213,6 +221,22 @@ function route(){
   posts.then(l=>s?post(l,s):home(l)).catch(()=>err('Could not load the content. If you opened this file directly, serve the folder over HTTP (for example with Live Server in VS Code) or view it on GitHub Pages.'));
 }
 addEventListener('hashchange',route);route();
+(function(){
+  let seen;try{seen=sessionStorage.getItem('boot')}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash.length>2)return;
+  const b=$('#boot'),pre=$('#bl'),L=['loading case files','mapping attack chain: 6 stages','linking MITRE ATT&CK references','attaching sources','classification: public'];
+  let i=0,done=false,tm;
+  b.hidden=false;document.body.style.overflow='hidden';
+  const end=()=>{if(done)return;done=true;clearTimeout(tm);try{sessionStorage.setItem('boot','1')}catch(e){}
+    removeEventListener('keydown',end);b.classList.add('out');document.body.style.overflow='';setTimeout(()=>b.remove(),500)};
+  b.onclick=end;addEventListener('keydown',end);
+  const step=()=>{
+    if(i<L.length){pre.append(el('span','k','[ ok ] '),L[i++]+'\n');tm=setTimeout(step,340)}
+    else if(i++==L.length){const c=el('span','cur','$ ./ir --open case-files');pre.append('\n',c);tm=setTimeout(step,900)}
+    else end();
+  };
+  step();
+})();
 </script>
 </body>
 </html>
