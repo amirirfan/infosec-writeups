@@ -13,39 +13,50 @@ th=th||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 document.documentElement.dataset.theme=th;
 </script>
 <style>
-:root{--bg:#f4f7f8;--ink:#14202b;--mute:#58697a;--rule:#d3dce2;--acc:#1d6b75;--code:#e6edf0;--serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--bg:#0e151b;--ink:#e2e9ee;--mute:#92a4b3;--rule:#26333d;--acc:#6fb8bf;--code:#17222a;color-scheme:dark}
+:root{--bg:#e8eef1;--panel:#fbfdfd;--ink:#14202b;--mute:#58697a;--rule:#d3dce2;--acc:#1d6b75;--code:#e6edf0;--serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#0a1015;--panel:#111a21;--ink:#e2e9ee;--mute:#92a4b3;--rule:#26333d;--acc:#6fb8bf;--code:#1a2630;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:1.5rem}
+html{scroll-padding-top:5rem}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--serif)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--serif);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;padding:2rem 0 3rem}
 a{color:var(--acc);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#bar{position:fixed;inset:0 0 auto;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;z-index:5}
-header{max-width:62rem;margin:0 auto;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;font:600 .95rem var(--sans)}
-header a{color:var(--ink);text-decoration:none}
+.c{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+#bar{position:fixed;inset:0 0 auto;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;z-index:7}
+header{position:sticky;top:0;z-index:6;background:var(--panel);border-bottom:1px solid var(--rule)}
+header .c{display:flex;align-items:center;gap:1.4rem;height:3.5rem;font:.9rem var(--sans)}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+.mk{width:1.6rem;height:1.6rem;border-radius:5px;background:var(--acc);color:var(--panel);display:grid;place-items:center;font-size:.75rem}
+.nav a{color:var(--mute);text-decoration:none}
+.nav a:hover{color:var(--ink)}
 #tg{font:.8rem var(--sans);color:var(--mute);background:none;border:1px solid var(--rule);border-radius:4px;padding:.3rem .6rem;cursor:pointer}
-main{padding:1rem 1.5rem 5rem}
-.home{max-width:40rem;margin:2.5rem auto 0}
-.home h1{font:600 clamp(1.9rem,5vw,2.8rem)/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 1rem}
-.lead{color:var(--mute);margin:0 0 3rem}
-.p{display:block;padding:1.6rem 0;border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:2rem}
+.hero{margin-bottom:1.5rem}
+.hero h1{font:600 clamp(1.8rem,4.5vw,2.6rem)/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 .8rem}
+.lead{color:var(--mute);margin:0;max-width:40rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.5rem;align-items:start}
+.ph{font:600 1.1rem var(--sans);margin:0 0 1rem}
+.p{display:block;padding:1.5rem 0;border-top:1px solid var(--rule);color:inherit;text-decoration:none}
+.p:first-of-type{border-top:0;padding-top:.3rem}
 .p:hover .pt{color:var(--acc)}
 .p time{font:.82rem var(--sans);color:var(--mute)}
-.pt{font:600 1.5rem/1.25 var(--sans);margin:.3rem 0 .6rem}
+.pt{font:600 1.45rem/1.25 var(--sans);margin:.3rem 0 .6rem}
 .p p{margin:0 0 .9rem;color:var(--mute);font-size:1rem;line-height:1.6}
-.t{font:.75rem var(--sans);color:var(--mute);border:1px solid var(--rule);border-radius:3px;padding:.1rem .45rem;margin-right:.4rem}
-.wrap{display:grid;grid-template-columns:230px minmax(0,40rem);gap:4rem;justify-content:center;margin-top:1.5rem}
+.t{display:inline-block;font:.75rem var(--sans);color:var(--mute);border:1px solid var(--rule);border-radius:3px;padding:.1rem .45rem;margin:0 .4rem .4rem 0}
+.side p{font-size:.95rem;line-height:1.6;color:var(--mute);margin:0 0 1.4rem}
+.wrap{display:grid;grid-template-columns:200px minmax(0,40rem);gap:3rem;justify-content:center}
+.panel.post{padding:2.2rem 2rem 2.5rem}
 .back{font:.85rem var(--sans)}
-#toc{position:sticky;top:3rem;display:flex;flex-direction:column;font:.85rem/1.35 var(--sans)}
+#toc{position:sticky;top:5rem;display:flex;flex-direction:column;font:.85rem/1.35 var(--sans)}
 #toc a{position:relative;padding:.45rem 0 .45rem 1.4rem;color:var(--mute);text-decoration:none}
 #toc a::before{content:"";position:absolute;left:3px;top:0;bottom:0;border-left:2px solid var(--rule)}
-#toc a::after{content:"";position:absolute;left:0;top:.85rem;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
+#toc a::after{content:"";position:absolute;left:0;top:.85rem;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid var(--rule)}
 #toc a.done::before,#toc a.done::after,#toc a.on::after{border-color:var(--acc)}
 #toc a.on::after{background:var(--acc)}
 #toc a.on{color:var(--ink);font-weight:600}
 article h1,article h2,article h3{font-family:var(--sans);font-weight:600;line-height:1.2}
-article h1{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.01em;margin:1.2rem 0 .8rem}
+article h1{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.01em;margin:1.2rem 0 .8rem}
 article h2{font-size:1.35rem;margin:3rem 0 1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
 article h3{font-size:1.08rem;margin:2rem 0 .6rem}
 .meta{font:.85rem var(--sans);color:var(--mute);margin:0 0 2rem}
@@ -56,15 +67,29 @@ code{background:var(--code);padding:.1em .35em;border-radius:3px;font-size:.88em
 table{border-collapse:collapse;width:100%;font:.88rem/1.45 var(--sans)}
 th{text-align:left;border-bottom:2px solid var(--ink);padding:.5rem .7rem}
 td{border-bottom:1px solid var(--rule);padding:.6rem .7rem;vertical-align:top}
-.err,footer{font:.9rem var(--sans);color:var(--mute)}
-footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--rule)}
-@media(max-width:900px){.wrap{display:block;max-width:40rem;margin:1.5rem auto 0}#toc{display:none}}
+.err{font:.95rem var(--sans);color:var(--mute);margin:0}
+footer{background:var(--panel);border-top:1px solid var(--rule);font:.88rem/1.6 var(--sans);color:var(--mute)}
+footer .c{display:grid;grid-template-columns:2fr 1fr 2fr;gap:2rem;padding-top:2rem;padding-bottom:2rem}
+footer h4{font:600 .95rem var(--sans);color:var(--ink);margin:0 0 .5rem}
+footer p{margin:0 0 .5rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:.2rem 0}
+@media(max-width:900px){.cols,.wrap,footer .c{display:block}#toc{display:none}.side{margin-top:1.5rem}footer .c>div{margin-bottom:1.4rem}.panel,.panel.post{padding:1.4rem}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<header><a href="#/">infosec-writeups</a><button id="tg" aria-label="Switch between light and dark theme">Switch theme</button></header>
-<main id="app"></main>
+<header><div class="c">
+  <a class="brand" href="#/"><span class="mk">iw</span>infosec-writeups</a>
+  <nav class="nav"><a href="#/">Posts</a> &nbsp; <a href="https://github.com/amirirfan/infosec-writeups" target="_blank" rel="noopener">GitHub</a></nav>
+  <button id="tg" aria-label="Switch between light and dark theme">Switch theme</button>
+</div></header>
+<main><div class="c" id="app"></div></main>
+<footer><div class="c">
+  <div><h4>infosec-writeups</h4><p>Cybersecurity articles and incident response notes, written from a defender's point of view.</p></div>
+  <div><h4>Links</h4><ul><li><a href="#/">All posts</a></li><li><a href="https://github.com/amirirfan/infosec-writeups" target="_blank" rel="noopener">Source on GitHub</a></li></ul></div>
+  <div><h4>Notes</h4><p>Content is for educational and defensive purposes. No malware code is published here.</p><p>© 2026 Amir Irfan Azri. All rights reserved.</p></div>
+</div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),SITE='infosec-writeups';
@@ -72,32 +97,35 @@ let cur={hs:[],links:[]};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 const slug=f=>f.replace(/\.md$/,'');
-const err=m=>{app.replaceChildren(el('p','err',m))};
-function foot(){const f=el('footer',0,'© 2026 Amir Irfan Azri. All rights reserved. ');
-  const a=el('a',0,'Source on GitHub');a.href='https://github.com/amirirfan/infosec-writeups';f.append(a);return f}
+const err=m=>{const p=el('div','panel');p.append(el('p','err',m));app.replaceChildren(p)};
 $('#tg').onclick=()=>{th=th=='dark'?'light':'dark';document.documentElement.dataset.theme=th;try{localStorage.setItem('th',th)}catch(e){}};
 const posts=fetch('posts.json').then(r=>{if(!r.ok)throw 0;return r.json()});
 function home(list){
   document.title=SITE;cur={hs:[],links:[]};
-  const d=el('div','home');
-  d.append(el('h1',0,'Cybersecurity articles and incident response notes'),
+  const hero=el('section','panel hero');
+  hero.append(el('h1',0,'Cybersecurity articles and incident response notes'),
     el('p','lead',"Written from a defender's point of view by Amir Irfan Azri."));
+  const cols=el('div','cols'),main=el('section','panel'),side=el('aside','panel side');
+  main.append(el('h2','ph','Latest articles'));
   list.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(p=>{
     const a=el('a','p');a.href='#/'+slug(p.file);
     const t=el('time',0,fmt(p.date));t.dateTime=p.date;
     a.append(t,el('h2','pt',p.title),el('p',0,p.summary));
-    (p.tags||[]).forEach(x=>a.append(el('span','t',x)));d.append(a)});
-  d.append(foot());app.replaceChildren(d);spy();
+    (p.tags||[]).forEach(x=>a.append(el('span','t',x)));main.append(a)});
+  const tags=[...new Set(list.flatMap(p=>p.tags||[]))];
+  side.append(el('h2','ph','About'),el('p',0,'Notes on defending systems, drawn from incident response experience.'),el('h2','ph','Topics'));
+  const tw=el('div');tags.forEach(x=>tw.append(el('span','t',x)));side.append(tw);
+  cols.append(main,side);app.replaceChildren(hero,cols);spy();
 }
 async function post(list,s){
   const p=list.find(x=>slug(x.file)==s);
   if(!p)return err('Post not found. Go back to the list of posts.');
   const t=await fetch(p.file).then(r=>{if(!r.ok)throw 0;return r.text()});
-  const wrap=el('div','wrap'),nav=el('nav');nav.id='toc';nav.ariaLabel='Sections';
+  const panel=el('div','panel post'),wrap=el('div','wrap'),nav=el('nav');nav.id='toc';nav.ariaLabel='Sections';
   const aside=el('aside');aside.append(nav);
   const col=el('div'),back=el('a','back','All posts');back.href='#/';
   const art=el('article');art.innerHTML=marked.parse(t);
-  col.append(back,art,foot());wrap.append(aside,col);app.replaceChildren(wrap);
+  col.append(back,art);wrap.append(aside,col);panel.append(wrap);app.replaceChildren(panel);
   const h1=art.querySelector('h1');document.title=h1.textContent+' | '+SITE;
   const m=h1.nextElementSibling;
   if(m&&m.querySelector('em')){m.classList.add('meta');
@@ -113,7 +141,7 @@ async function post(list,s){
 function spy(){
   const max=document.documentElement.scrollHeight-innerHeight,{hs,links}=cur;
   $('#bar').style.transform='scaleX('+(hs.length&&max>0?scrollY/max:0)+')';
-  let c=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)c=i});
+  let c=-1;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<160)c=i});
   links.forEach((l,i)=>{l.className=i<c?'done':i==c?'on':''});
 }
 addEventListener('scroll',spy,{passive:true});
