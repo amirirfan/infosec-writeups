@@ -1,9 +1,40 @@
-[
-  {
-    "file": "ransomware-article_1.md",
-    "title": "Anatomy of a Ransomware Attack: From Initial Access to Impact",
-    "date": "2026-12-02",
-    "summary": "How a ransomware intrusion unfolds from first access to encryption, how to detect and harden against it, and what a real incident response looked like from the inside.",
-    "tags": ["ransomware", "incident response", "blue team"]
-  }
-]
+{
+  "topics": [
+    {
+      "id": "ransomware",
+      "name": "Ransomware",
+      "summary": "How ransomware intrusions unfold, how to detect and contain them, and lessons from hands-on incident response."
+    },
+    {
+      "id": "phishing",
+      "name": "Phishing",
+      "summary": "Analysis of real phishing emails, the red flags to look for, and what staff and defenders should do."
+    }
+  ],
+  "posts": [
+    {
+      "file": "ransomware-article_1.md",
+      "title": "Anatomy of a Ransomware Attack: From Initial Access to Impact",
+      "date": "2026-12-02",
+      "summary": "How a ransomware intrusion unfolds from first access to encryption, how to detect and harden against it, and what a real incident response looked like from the inside.",
+      "tags": [
+        "ransomware",
+        "incident response",
+        "blue team"
+      ],
+      "topic": "ransomware"
+    },
+    {
+      "file": "phishing-article.md",
+      "title": "Phishing Analysis: \"Confirm your Preferred Contact Details\"",
+      "date": "2026-12-03",
+      "summary": "A reply-based phishing email that passed SPF, DKIM and DMARC: header analysis, IOCs, MITRE mapping, detection ideas and red flags for staff.",
+      "tags": [
+        "phishing",
+        "email analysis",
+        "awareness"
+      ],
+      "topic": "phishing"
+    }
+  ]
+}

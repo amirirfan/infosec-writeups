@@ -76,7 +76,20 @@ header .c{display:flex;align-items:center;gap:1.4rem;height:3.6rem;font:500 .9re
 .side .ph{font-size:1.1rem}
 .side p{font-size:.95rem;line-height:1.6;color:var(--mute);margin:.4rem 0 1.4rem}
 .wrap{display:grid;grid-template-columns:210px minmax(0,42rem);gap:3.5rem;justify-content:center;padding-top:2.5rem;padding-bottom:4rem}
-.back{font:500 .85rem var(--mono);text-decoration:none}
+.back{font:500 .85rem var(--mono);color:var(--mute)}
+.back a{text-decoration:none}
+.th1{font:700 clamp(1.9rem,4.5vw,2.8rem)/1.1 var(--head);letter-spacing:-.02em;margin:1rem 0 .6rem}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.2rem}
+.topic{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:1.6rem}
+.tt{font:700 1.4rem var(--head);color:var(--ink);text-decoration:none}
+.tt:hover{color:var(--acc)}
+.topic p{color:var(--mute);font-size:.95rem;line-height:1.6;margin:.6rem 0}
+.cnt{font:.75rem var(--mono);color:var(--acc);margin-bottom:.8rem}
+.topic ul{list-style:none;margin:0;padding:.8rem 0 0;border-top:1px dashed var(--rule)}
+.topic li{margin:.5rem 0;font-size:.92rem;line-height:1.45}
+.topic li a{color:var(--ink);text-decoration:none}
+.topic li a:hover{color:var(--acc)}
+.topic .id{margin-right:.4rem}
 .tgs{margin:1.2rem 0 0}
 .tgs .id{margin-right:.7rem}
 #toc{position:sticky;top:5rem;display:flex;flex-direction:column;font:.84rem/1.35 var(--body)}
@@ -138,7 +151,7 @@ footer li{margin:.25rem 0}
 const $=s=>document.querySelector(s),app=$('#app'),SITE='infosec-writeups';
 let cur={hs:[],links:[]};
 const STAGES=[
-{n:'Initial access',t:['T1566','T1133','T1078'],w:'Phishing, exposed RDP/VPN, unpatched edge devices or stolen credentials give the attacker a first foothold.',d:'Enforce MFA everywhere, patch internet-facing systems first, and never expose RDP directly.',s:"It began with a senior executive's account. The exact method was never conclusively determined."},
+{n:'Initial access',t:['T1566','T1133','T1078'],w:'Phishing, exposed RDP/VPN, unpatched edge devices or stolen credentials give the attacker a first foothold.',d:'Enforce MFA everywhere, patch internet-facing systems first, and never expose RDP directly.',s:"It began with a senior finance executive's account. The exact method was never conclusively determined."},
 {n:'Execution',t:['T1053','T1219'],w:'Loaders, scheduled tasks and remote tools establish execution and persistence.',d:'Use application allowlisting and disable macros from the internet.'},
 {n:'Privilege escalation',t:['T1003.001','T1484'],w:'Credential dumping and misconfigured Active Directory turn a small foothold into admin access.',d:'Apply least privilege and a tiered admin model, and alert on LSASS access.',s:'Mimikatz was used to dump credentials from memory.'},
 {n:'Lateral movement',t:['T1021'],w:'RDP, SMB, PsExec and WMI carry the attacker from host to host.',d:'Segment the network and watch for unusual RDP and SMB logins.',s:'The attacker reached the server with high privileges.'},
@@ -151,7 +164,7 @@ const cid=(list,p)=>'CF-'+String(list.slice().sort((a,b)=>a.date.localeCompare(b
 const err=m=>{const c=el('div','c'),p=el('div','panel');p.append(el('p','err',m));c.style.paddingTop='2.5rem';c.append(p);app.replaceChildren(c)};
 $('#tg').onclick=()=>{th=th=='dark'?'light':'dark';document.documentElement.dataset.theme=th;try{localStorage.setItem('th',th)}catch(e){}
   const f=document.querySelector('iframe.giscus-frame');if(f)f.contentWindow.postMessage({giscus:{setConfig:{theme:th}}},'https://giscus.app')};
-const posts=fetch('posts.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+const posts=fetch('posts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>Array.isArray(d)?{topics:[],posts:d}:d);
 function explorer(first){
   const s=el('section','c sec');
   s.append(el('h2',0,'Attack chain explorer'),el('p','sub','Pick a stage to see what happens, which ATT&CK techniques apply, and where defenders can break the chain.'));
@@ -168,21 +181,40 @@ function explorer(first){
   const a=el('a','b pri','Read the full case file');a.href='#/'+first;a.style.display='inline-block';a.style.marginTop='1.2rem';s.append(a);
   show(0);return s;
 }
-function home(list){
+function card(list,p){
+  const a=el('a','card');a.href='#/'+slug(p.file);
+  const h=el('div');h.append(el('span','id',cid(list,p)));const t=el('time',0,fmt(p.date));t.dateTime=p.date;h.append(t);
+  a.append(h,el('h3','pt',p.title),el('p',0,p.summary));
+  (p.tags||[]).forEach(x=>a.append(el('span','t',x)));
+  a.append(el('div','rd','Open case file'));return a;
+}
+function topic(d,id){
+  const t=d.topics.find(x=>x.id==id);
+  if(!t)return err('Topic not found. Go back to all topics.');
+  document.title=t.name+' | '+SITE;cur={hs:[],links:[]};
+  const list=d.posts,items=list.filter(p=>p.topic==id).sort((a,b)=>b.date.localeCompare(a.date));
+  const c=el('div','c cols'),bc=el('div','back'),a1=el('a',0,'All topics');a1.href='#/';bc.append(a1,' / '+t.name);
+  c.append(bc,el('h1','th1',t.name),el('p','lead',t.summary));
+  items.forEach(p=>c.append(card(list,p)));
+  app.replaceChildren(c);spy();
+}
+function home(d){const list=d.posts;
   document.title=SITE;cur={hs:[],links:[]};
   const sorted=list.slice().sort((a,b)=>b.date.localeCompare(a.date));
   const hero=el('section','hero'),hc=el('div','c');
   hc.innerHTML='<p class="pr"><span>$</span> ./ir --open case-files</p><h1>Cybersecurity writing from the <em>defender\'s</em> side</h1><p class="lead">Cybersecurity articles and notes by Amir Irfan Azri, with lessons from hands-on experience where it helps.</p><div class="btns"><a class="b pri" href="#/'+slug(sorted[0].file)+'">Read the latest case file</a><a class="b" href="https://github.com/amirirfan/infosec-writeups" target="_blank" rel="noopener">View on GitHub</a></div>';
   hero.append(hc);
   const cols=el('div','c cols'),main=el('section');
-  main.append(el('h2','ph','Case files'),el('p','sub','One file per topic: how the threat works and where defenders can break it.'));
-  sorted.forEach(p=>{
-    const a=el('a','card');a.href='#/'+slug(p.file);
-    const h=el('div');h.append(el('span','id',cid(list,p)));const t=el('time',0,fmt(p.date));t.dateTime=p.date;h.append(t);
-    a.append(h,el('h3','pt',p.title),el('p',0,p.summary));
-    (p.tags||[]).forEach(x=>a.append(el('span','t',x)));
-    a.append(el('div','rd','Open case file'));main.append(a)});
-  cols.append(main);app.replaceChildren(hero,explorer(slug(sorted[0].file)),cols);spy();
+  main.append(el('h2','ph','Topics'),el('p','sub','Each topic groups related case files. Open a topic, or jump straight to a case file.'));
+  const grid=el('div','tgrid');
+  d.topics.forEach(t=>{
+    const items=sorted.filter(p=>p.topic==t.id),c=el('div','topic'),h=el('a','tt',t.name);h.href='#/t/'+t.id;
+    c.append(h,el('p',0,t.summary),el('div','cnt',items.length+(items.length==1?' case file':' case files')));
+    const ul=el('ul');
+    items.forEach(p=>{const li=el('li'),a=el('a');a.href='#/'+slug(p.file);a.append(el('span','id',cid(list,p)),' '+p.title);li.append(a);ul.append(li)});
+    c.append(ul);grid.append(c)});
+  main.append(grid);
+  cols.append(main);app.replaceChildren(hero,explorer(slug((list.find(p=>p.topic=='ransomware')||sorted[0]).file)),cols);spy();
 }
 // Fill these in from https://giscus.app after enabling Discussions on the repo
 const GISCUS={repo:'amirirfan/infosec-writeups',repoId:'R_kgDOWDvU9w',category:'Announcements',categoryId:'DIC_kwDOWDvU984DMdut'};
@@ -193,13 +225,14 @@ function comments(term){
   Object.entries({repo:GISCUS.repo,'repo-id':GISCUS.repoId,category:GISCUS.category,'category-id':GISCUS.categoryId,mapping:'specific',term:term,strict:'1','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:th,lang:'en',loading:'lazy'}).forEach(([k,v])=>sc.setAttribute('data-'+k,v));
   box.append(sc);return box;
 }
-async function post(list,s){
+async function post(d,s){const list=d.posts;
   const p=list.find(x=>slug(x.file)==s);
   if(!p)return err('Case file not found. Go back to the list.');
   const t=await fetch(p.file).then(r=>{if(!r.ok)throw 0;return r.text()});
   const wrap=el('div','c wrap'),nav=el('nav');nav.id='toc';nav.ariaLabel='Sections';
   const aside=el('aside');aside.append(nav);
-  const col=el('div'),back=el('a','back','Back to all case files');back.href='#/';
+  const col=el('div'),back=el('div','back'),tp=d.topics.find(x=>x.id==p.topic),a1=el('a',0,'All topics');a1.href='#/';back.append(a1);
+  if(tp){const a2=el('a',0,tp.name);a2.href='#/t/'+tp.id;back.append(' / ',a2)}
   const art=el('article');art.innerHTML=marked.parse(t);
   col.append(back,art);const cm=comments(s);if(cm)col.append(cm);wrap.append(aside,col);app.replaceChildren(wrap);
   const h1=art.querySelector('h1');document.title=h1.textContent+' | '+SITE;
@@ -225,7 +258,7 @@ function spy(){
 addEventListener('scroll',spy,{passive:true});
 function route(){
   const s=location.hash.replace(/^#\/?/,'');scrollTo(0,0);
-  posts.then(l=>s?post(l,s):home(l)).catch(()=>err('Could not load the content. If you opened this file directly, serve the folder over HTTP (for example with Live Server in VS Code) or view it on GitHub Pages.'));
+  posts.then(d=>s.startsWith('t/')?topic(d,s.slice(2)):s?post(d,s):home(d)).catch(()=>err('Could not load the content. If you opened this file directly, serve the folder over HTTP (for example with Live Server in VS Code) or view it on GitHub Pages.'));
 }
 addEventListener('hashchange',route);route();
 (function(){
@@ -238,8 +271,8 @@ addEventListener('hashchange',route);route();
     removeEventListener('keydown',end);b.classList.add('out');document.body.style.overflow='';setTimeout(()=>b.remove(),500)};
   b.onclick=end;addEventListener('keydown',end);
   const step=()=>{
-    if(i<L.length){pre.append(el('span','k','[ ok ] '),L[i++]+'\n');tm=setTimeout(step,600)}
-    else if(i++==L.length){const c=el('span','cur','$ ./ir --open case-files');pre.append('\n',c);tm=setTimeout(step,1500)}
+    if(i<L.length){pre.append(el('span','k','[ ok ] '),L[i++]+'\n');tm=setTimeout(step,340)}
+    else if(i++==L.length){const c=el('span','cur','$ ./ir --open case-files');pre.append('\n',c);tm=setTimeout(step,900)}
     else end();
   };
   step();
