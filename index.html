@@ -151,7 +151,7 @@ footer li{margin:.25rem 0}
 const $=s=>document.querySelector(s),app=$('#app'),SITE='infosec-writeups';
 let cur={hs:[],links:[]};
 const STAGES=[
-{n:'Initial access',t:['T1566','T1133','T1078'],w:'Phishing, exposed RDP/VPN, unpatched edge devices or stolen credentials give the attacker a first foothold.',d:'Enforce MFA everywhere, patch internet-facing systems first, and never expose RDP directly.',s:"It began with a senior finance executive's account. The exact method was never conclusively determined."},
+{n:'Initial access',t:['T1566','T1133','T1078'],w:'Phishing, exposed RDP/VPN, unpatched edge devices or stolen credentials give the attacker a first foothold.',d:'Enforce MFA everywhere, patch internet-facing systems first, and never expose RDP directly.',s:"It began with a senior executive's account. The exact method was never conclusively determined."},
 {n:'Execution',t:['T1053','T1219'],w:'Loaders, scheduled tasks and remote tools establish execution and persistence.',d:'Use application allowlisting and disable macros from the internet.'},
 {n:'Privilege escalation',t:['T1003.001','T1484'],w:'Credential dumping and misconfigured Active Directory turn a small foothold into admin access.',d:'Apply least privilege and a tiered admin model, and alert on LSASS access.',s:'Mimikatz was used to dump credentials from memory.'},
 {n:'Lateral movement',t:['T1021'],w:'RDP, SMB, PsExec and WMI carry the attacker from host to host.',d:'Segment the network and watch for unusual RDP and SMB logins.',s:'The attacker reached the server with high privileges.'},
