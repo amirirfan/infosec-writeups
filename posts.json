@@ -27,7 +27,7 @@
     {
       "file": "phishing-article.md",
       "title": "Phishing Analysis: \"Confirm your Preferred Contact Details\"",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "summary": "A reply-based phishing email that passed SPF, DKIM and DMARC: header analysis, IOCs, MITRE mapping, detection ideas and red flags for staff.",
       "tags": [
         "phishing",
